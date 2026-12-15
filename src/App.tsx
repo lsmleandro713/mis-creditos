@@ -7,6 +7,7 @@ import { Dashboard } from './components/Dashboard';
 export function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isRecoveryMode, setIsRecoveryMode] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -16,7 +17,10 @@ export function App() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsRecoveryMode(true);
+      }
       setSession(session);
     });
 
@@ -26,13 +30,18 @@ export function App() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center text-white text-sm">
-        Cargando CréditoPro...
+        Cargando Mis Créditos...
       </div>
     );
   }
 
-  if (!session) {
-    return <Auth />;
+  if (!session || isRecoveryMode) {
+    return (
+      <Auth
+        isRecoveryMode={isRecoveryMode}
+        onRecoveryComplete={() => setIsRecoveryMode(false)}
+      />
+    );
   }
 
   return (
