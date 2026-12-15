@@ -1,3 +1,5 @@
+import { Users } from 'lucide-react';
+import { UserManagementModal } from './UserManagementModal';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import type { Radicacion, MetaMensual, EstadoRadicacion } from '../types/database';
@@ -28,6 +30,7 @@ import {
 interface DashboardProps {
   userEmail: string;
   userId: string;
+  isAdmin?: boolean;
 }
 
 const formatearMilesCOP = (valor: string | number): string => {
@@ -41,12 +44,13 @@ const parsearMontoCOP = (valorFormateado: string): number => {
   return soloDigitos ? Number(soloDigitos) : 0;
 };
 
-export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId }) => {
+export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin = false }) => {
   const [radicaciones, setRadicaciones] = useState<Radicacion[]>([]);
   const [metaActual, setMetaActual] = useState<MetaMensual | null>(null);
   const [loading, setLoading] = useState(true);
   const [busqueda, setBusqueda] = useState('');
   const [filtroEstado, setFiltroEstado] = useState<string>('todos');
+  const [modalUsuariosAbierto, setModalUsuariosAbierto] = useState(false);
 
   // Modales
   const [modalNueva, setModalNueva] = useState(false);
@@ -367,12 +371,24 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId }) => {
               <span className="hidden sm:inline">Crédito</span>
             </button>
 
+
+          {isAdmin && (
             <button
-              onClick={() => supabase.auth.signOut()}
+              onClick={() => setModalUsuariosAbierto(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs cursor-pointer"
+            >
+              <Users className="w-3.5 h-3.5" />
+              <span>Usuarios</span>
+            </button>
+          )}
+
+          <button
+            onClick={() => supabase.auth.signOut()}
               title="Cerrar sesión"
               aria-label="Cerrar sesión"
               className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
             >
+              
               <LogOut className="w-4 h-4" />
             </button>
           </div>
@@ -1063,6 +1079,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId }) => {
           </div>
         </div>
       )}
+      {isAdmin && (
+  <UserManagementModal
+    isOpen={modalUsuariosAbierto}
+    onClose={() => setModalUsuariosAbierto(false)}
+    currentUserId={userId}
+  />
+)}
     </div>
   );
 };
