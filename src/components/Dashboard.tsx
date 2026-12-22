@@ -607,6 +607,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
               className="text-sm border border-slate-300 rounded-lg px-3 py-2 sm:py-1.5 bg-white outline-none focus:ring-2 focus:ring-emerald-500"
             >
               <option value="todos">Todos los estados</option>
+              <option value="solo_mes">Solo Radicado del mes</option>
+              <option value="colchon">Solo Colchón (mes pasado)</option>
               {Object.entries(ESTADOS_CONFIG).map(([key, cfg]) => (
                 <option key={key} value={key}>
                   {cfg.label}
