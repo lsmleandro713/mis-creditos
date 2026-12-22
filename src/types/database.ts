@@ -18,6 +18,7 @@ export interface Radicacion {
   estado: EstadoRadicacion;
   observaciones: string;
   created_at: string;
+  es_colchon?: boolean;
 }
 
 export interface MetaMensual {

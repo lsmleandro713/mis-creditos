@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react';
+﻿import { Users } from 'lucide-react';
 import { UserManagementModal } from './UserManagementModal';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
@@ -71,6 +71,47 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
   const [monto, setMonto] = useState('');
   const [estado, setEstado] = useState<EstadoRadicacion>('radicado');
   const [observaciones, setObservaciones] = useState('');
+  const [esColchon, setEsColchon] = useState(false);
+
+  const BORRADOR_KEY = 'mis_creditos_borrador_radicacion';
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(BORRADOR_KEY);
+      if (saved) {
+        const b = JSON.parse(saved);
+        if (b.fechaRadicacion) setFechaRadicacion(b.fechaRadicacion);
+        if (b.nombreCliente) setNombreCliente(b.nombreCliente);
+        if (b.cedula) setCedula(b.cedula);
+        if (b.celular) setCelular(b.celular);
+        if (b.monto) setMonto(b.monto);
+        if (b.estado) setEstado(b.estado);
+        if (b.observaciones) setObservaciones(b.observaciones);
+        if (typeof b.esColchon === 'boolean') setEsColchon(b.esColchon);
+        if (b.modalNueva) setModalNueva(true);
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (radicacionEditando || !modalNueva) return;
+    try {
+      localStorage.setItem(
+        BORRADOR_KEY,
+        JSON.stringify({
+          modalNueva: true,
+          fechaRadicacion,
+          nombreCliente,
+          cedula,
+          celular,
+          monto,
+          estado,
+          observaciones,
+          esColchon,
+        })
+      );
+    } catch {}
+  }, [modalNueva, radicacionEditando, fechaRadicacion, nombreCliente, cedula, celular, monto, estado, observaciones, esColchon]);
 
   // Mes actual y días hábiles en Colombia
   const mesActual = new Date().toISOString().slice(0, 7);
@@ -147,7 +188,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
   };
 
   const cerrarModalRadicacion = () => {
-    setModalNueva(false);
+    setModalNueva(false); try { localStorage.removeItem(BORRADOR_KEY); } catch {} setEsColchon(false);
     setRadicacionEditando(null);
   };
 
@@ -278,8 +319,12 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
 
   const radsDelMes = radicaciones.filter((r) => r.fecha.startsWith(mesActual));
   const totalRadicadoMes = radsDelMes
+    .filter((r) => !r.es_colchon)
     .filter((r) => r.estado !== 'negado')
     .reduce((acc, r) => acc + Number(r.monto), 0);
+
+  const totalColchon = radsDelMes.filter((r) => Boolean(r.es_colchon)).reduce((acc, r) => acc + Number(r.monto || 0), 0);
+  const totalGeneralMes = totalRadicadoMes + totalColchon;
 
   const hoyStr = new Date().toISOString().slice(0, 10);
   const radicadoHoy = radsDelMes
@@ -406,6 +451,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
             </div>
             <p className="text-xl sm:text-2xl lg:text-xl font-bold text-slate-900">
               {formatCOP(totalRadicadoMes)}
+            </p>
+            <p className="text-[11px] text-slate-500 mt-1">
+              Colchón: <span className="font-semibold text-amber-600">{formatCOP(totalColchon)}</span>
+              {' · '}
+              Total: <span className="font-semibold text-emerald-700">{formatCOP(totalGeneralMes)}</span>
             </p>
             <p className="text-xs text-slate-500 mt-1">
               Meta radicación:{' '}
