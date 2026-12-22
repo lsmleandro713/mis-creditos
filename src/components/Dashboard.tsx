@@ -172,6 +172,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
     setMonto('');
     setEstado('radicado');
     setObservaciones('');
+    setEsColchon(false);
     setModalNueva(true);
   };
 
@@ -184,6 +185,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
     setMonto(formatearMilesCOP(item.monto));
     setEstado(item.estado);
     setObservaciones(item.observaciones || '');
+    setEsColchon(Boolean(item.es_colchon));
     setModalNueva(true);
   };
 
@@ -202,6 +204,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
     }
 
     const payload = {
+      es_colchon: esColchon,
       fecha: fechaRadicacion,
       nombre_cliente: nombreCliente.trim(),
       cedula: cedula.trim(),
