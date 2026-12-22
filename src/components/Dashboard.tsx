@@ -323,7 +323,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
   const radsDelMes = radicaciones.filter((r) => r.fecha.startsWith(mesActual) || Boolean(r.es_colchon));
   const totalRadicadoMes = radsDelMes
     .filter((r) => !r.es_colchon)
-    .filter((r) => r.estado !== 'negado')
+    
     .reduce((acc, r) => acc + Number(r.monto), 0);
 
   const totalColchon = radicaciones.filter((r) => Boolean(r.es_colchon)).reduce((acc, r) => acc + Number(r.monto || 0), 0);
@@ -331,7 +331,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
 
   const hoyStr = new Date().toISOString().slice(0, 10);
   const radicadoHoy = radsDelMes
-    .filter((r) => r.fecha === hoyStr && r.estado !== 'negado')
+    .filter((r) => r.fecha === hoyStr)
     .reduce((acc, r) => acc + Number(r.monto), 0);
 
   const diasTranscurridos = getElapsedBusinessDays(mesActual, diasActivos);
