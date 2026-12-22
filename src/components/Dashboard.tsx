@@ -898,6 +898,36 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
             </div>
 
             <form onSubmit={handleGuardarRadicacion} className="space-y-3.5">
+<div>
+  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+    Origen de la Radicación
+  </label>
+  <div className="grid grid-cols-2 gap-2">
+    <button
+      type="button"
+      onClick={() => setEsColchon(false)}
+      className={`py-2 px-3 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+        !esColchon
+          ? 'bg-emerald-50 border-emerald-500 text-emerald-700'
+          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+      }`}
+    >
+      Radicado este mes
+    </button>
+    <button
+      type="button"
+      onClick={() => setEsColchon(true)}
+      className={`py-2 px-3 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+        esColchon
+          ? 'bg-amber-50 border-amber-500 text-amber-700'
+          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+      }`}
+    >
+      Colchón (mes pasado)
+    </button>
+  </div>
+</div>
+
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">
                   Fecha de Radicación
