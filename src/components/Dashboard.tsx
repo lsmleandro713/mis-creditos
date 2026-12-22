@@ -401,8 +401,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 ml-auto">
-            <input type="month" value={mesActual} onChange={(e) => setMesActual(e.target.value)} className="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-600 text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer" style={{ colorScheme: "dark" }} title="Seleccionar mes" />
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:ml-auto">
+            <input type="month" value={mesActual} onChange={(e) => setMesActual(e.target.value)} className="flex-1 sm:flex-none min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-600 text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer" style={{ colorScheme: "dark" }} title="Seleccionar mes" />
             <button
               onClick={() => setModalMeta(true)}
               className="bg-slate-800 hover:bg-slate-700 active:bg-slate-700 text-slate-200 text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-lg flex items-center gap-1.5 border border-slate-700 cursor-pointer min-h-[38px]"
