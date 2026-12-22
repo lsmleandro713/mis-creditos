@@ -50,6 +50,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
   const [loading, setLoading] = useState(true);
   const [busqueda, setBusqueda] = useState('');
   const [filtroEstado, setFiltroEstado] = useState<string>('todos');
+  const [filtroOrigen, setFiltroOrigen] = useState<string>('todos');
   const [modalUsuariosAbierto, setModalUsuariosAbierto] = useState(false);
 
   // Modales
@@ -375,9 +376,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
   const radicacionesFiltradas = radicaciones.filter((r) => {
     const coincideTexto =
       r.nombre_cliente.toLowerCase().includes(busqueda.toLowerCase()) ||
-      r.cedula.includes(busqueda);
+      r.cedula.includes(busqueda) || (r.celular || '').toLowerCase().includes(busqueda.toLowerCase()) || (r.observaciones || '').toLowerCase().includes(busqueda.toLowerCase());
     const coincideEstado =
-      filtroEstado === 'todos' || r.estado === filtroEstado;
+      (filtroEstado === 'todos' || r.estado === filtroEstado) && (filtroOrigen === 'todos' || (filtroOrigen === 'colchon' ? Boolean(r.es_colchon) : !r.es_colchon));
     return coincideTexto && coincideEstado;
   });
 
@@ -599,11 +600,12 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
                 type="text"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                placeholder="Buscar por cliente o cédula..."
+                placeholder="Buscar por cliente, cédula, teléfono u observaciones..."
                 className="w-full pl-9 pr-3 py-2 sm:py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
               />
             </div>
 
+            <select value={filtroOrigen} onChange={(e) => setFiltroOrigen(e.target.value)} className="px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"><option value="todos">Todos los orígenes</option><option value="mes">Radicados del mes</option><option value="colchon">Solo Colchón</option></select>
             <select
               value={filtroEstado}
               onChange={(e) => setFiltroEstado(e.target.value)}
