@@ -317,7 +317,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
   const metaRadicacionRequerida = Math.round(metaDesembolsoObjetivo / factorEfectividad);
   const metaDiariaRadicacion = Math.round(metaRadicacionRequerida / diasActivos);
 
-  const radsDelMes = radicaciones.filter((r) => r.fecha.startsWith(mesActual));
+  const radsDelMes = radicaciones.filter((r) => r.fecha.startsWith(mesActual) || Boolean(r.es_colchon));
   const totalRadicadoMes = radsDelMes
     .filter((r) => !r.es_colchon)
     .filter((r) => r.estado !== 'negado')
