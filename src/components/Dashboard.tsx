@@ -115,7 +115,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
   }, [modalNueva, radicacionEditando, fechaRadicacion, nombreCliente, cedula, celular, monto, estado, observaciones, esColchon]);
 
   // Mes actual y días hábiles en Colombia
-  const mesActual = new Date().toISOString().slice(0, 7);
+  const [mesActual, setMesActual] = useState<string>(new Date().toISOString().slice(0, 7));
   const { totalHabiles: habilesColombia } = getBusinessDaysInfo(mesActual);
 
   // Parámetros del embudo comercial
@@ -327,7 +327,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
     
     .reduce((acc, r) => acc + Number(r.monto), 0);
 
-  const totalColchon = radicaciones.filter((r) => Boolean(r.es_colchon)).reduce((acc, r) => acc + Number(r.monto || 0), 0);
+  const totalColchon = radsDelMes.filter((r) => Boolean(r.es_colchon)).reduce((acc, r) => acc + Number(r.monto || 0), 0);
   const totalGeneralMes = totalRadicadoMes + totalColchon;
 
   const hoyStr = new Date().toISOString().slice(0, 10);
@@ -402,6 +402,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 ml-auto">
+            <input type="month" value={mesActual} onChange={(e) => setMesActual(e.target.value)} className="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-600 text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer" title="Seleccionar mes" />
             <button
               onClick={() => setModalMeta(true)}
               className="bg-slate-800 hover:bg-slate-700 active:bg-slate-700 text-slate-200 text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-lg flex items-center gap-1.5 border border-slate-700 cursor-pointer min-h-[38px]"
