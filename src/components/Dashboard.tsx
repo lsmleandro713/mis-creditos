@@ -637,7 +637,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="font-bold text-slate-900 text-base leading-snug">
-                          {item.nombre_cliente}
+                          {item.nombre_cliente} {item.es_colchon && <span className='ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300'>COLCHÓN</span>}
                         </h3>
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-0.5">
                           <span>CC {item.cedula}</span>
@@ -732,7 +732,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
                         </td>
                         <td className="px-4 py-3">
                           <div className="font-medium text-slate-900">
-                            {item.nombre_cliente}
+                            {item.nombre_cliente} {item.es_colchon && <span className='ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300'>COLCHÓN</span>}
                           </div>
                           <div className="text-xs text-slate-500">CC {item.cedula}</div>
                         </td>
