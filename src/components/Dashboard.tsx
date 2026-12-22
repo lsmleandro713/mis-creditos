@@ -323,7 +323,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ userEmail, userId, isAdmin
     .filter((r) => r.estado !== 'negado')
     .reduce((acc, r) => acc + Number(r.monto), 0);
 
-  const totalColchon = radsDelMes.filter((r) => Boolean(r.es_colchon)).reduce((acc, r) => acc + Number(r.monto || 0), 0);
+  const totalColchon = radicaciones.filter((r) => Boolean(r.es_colchon)).reduce((acc, r) => acc + Number(r.monto || 0), 0);
   const totalGeneralMes = totalRadicadoMes + totalColchon;
 
   const hoyStr = new Date().toISOString().slice(0, 10);
